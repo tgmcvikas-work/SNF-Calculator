@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>SNF Calculator</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body style="font-family: Arial; padding: 20px;">
+
+<h2>SNF Calculator</h2>
+
+Fat (%): <input id="fat" type="number" step="0.1"><br><br>
+Lactometer Reading (LR): <input id="lr" type="number" step="0.1"><br><br>
+Temperature (°C): <input id="temp" type="number" step="0.1"><br><br>
+
+<button onclick="calculate()">Calculate SNF</button>
+
+<h3 id="result"></h3>
+
+<script>
+function calculate() {
+  let fat = parseFloat(document.getElementById("fat").value);
+  let lr = parseFloat(document.getElementById("lr").value);
+  let temp = parseFloat(document.getElementById("temp").value);
+
+  let clr = lr + ((temp - 27) * 0.2);
+  let snf = (clr/4) + (0.25 * fat) + 0.44;
+
+  document.getElementById("result").innerHTML =
+    "Corrected CLR: " + clr.toFixed(2) + "<br>SNF: " + snf.toFixed(2) + "%";
+}
+</script>
+
+</body>
+</html>
